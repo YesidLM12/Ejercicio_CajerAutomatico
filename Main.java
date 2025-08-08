@@ -63,6 +63,10 @@ public class Main {
                             if (cantidadRetiro > 0 && cantidadRetiro <= usuarioIngresado.getSaldo() && initialBalance.withdraw(cantidadRetiro)){
                                 usuarioIngresado.setSaldo(usuarioIngresado.getSaldo() - cantidadRetiro);
                                 System.out.println("Retiro exitoso. Su nuevo saldo es: " + usuarioIngresado.getSaldo());
+                            } else if ( cantidadRetiro > usuarioIngresado.getSaldo()) {
+                                System.out.println("Fondos insuficientes. Su saldo actual es: " + usuarioIngresado.getSaldo());
+                            } else {
+                                System.out.println("Cantidad no válida.");
                             }
                             break;
 
